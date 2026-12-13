@@ -1,0 +1,68 @@
+import { ASSET_CLASS_LABEL, DEFAULT_WATCHLIST, assetsByClass, type AssetClass } from "@/lib/assets";
+
+const ROADMAP = [
+  { step: 1, title: "Setup: Next.js, README, ROADMAP, PROGRESS, tes", done: true },
+  { step: 2, title: "Watchlist harga (kripto, saham AS, saham IDX) dari data publik gratis", done: false },
+  { step: 3, title: "Ringkasan berita per aset dari RSS gratis", done: false },
+  { step: 4, title: "Analisis: SMA/EMA, RSI, MACD, volatilitas, drawdown + grafik", done: false },
+  { step: 5, title: "Simulasi: backtest, simulator DCA (Rp1.000.000/bulan), Monte Carlo", done: false },
+  { step: 6, title: "Peringkat berdasarkan return yang disesuaikan risiko", done: false },
+  { step: 7, title: "Polesan dashboard, pengaturan tersimpan, alert", done: false },
+];
+
+export default function Home() {
+  const groups = assetsByClass(DEFAULT_WATCHLIST);
+  return (
+    <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-12">
+      <header className="mb-8">
+        <h1 className="text-3xl font-semibold tracking-tight">neintrading</h1>
+        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+          Aplikasi riset trading pribadi. Hanya menganalisis dan memberi saran.
+        </p>
+      </header>
+
+      <div
+        role="note"
+        className="mb-8 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-200"
+      >
+        <strong>Bukan nasihat keuangan.</strong> Aplikasi ini tidak pernah menempatkan, mengubah atau
+        membatalkan order, dan tidak terhubung ke akun broker atau exchange. Hasil masa lalu dan
+        simulasi tidak menjamin hasil di masa depan.
+      </div>
+
+      <section className="mb-10">
+        <h2 className="mb-3 text-xl font-semibold">Watchlist awal</h2>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {(Object.keys(groups) as AssetClass[]).map((cls) => (
+            <div key={cls} className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+              <h3 className="mb-2 font-medium">{ASSET_CLASS_LABEL[cls]}</h3>
+              <ul className="space-y-1 text-sm">
+                {groups[cls].map((a) => (
+                  <li key={a.symbol}>
+                    <span className="font-mono">{a.symbol}</span>{" "}
+                    <span className="text-zinc-500">{a.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-zinc-500">Harga akan tampil setelah langkah 2 roadmap selesai.</p>
+      </section>
+
+      <section>
+        <h2 className="mb-3 text-xl font-semibold">Roadmap</h2>
+        <ol className="space-y-2 text-sm">
+          {ROADMAP.map((r) => (
+            <li key={r.step} className="flex gap-2">
+              <span aria-hidden>{r.done ? "✅" : "⬜"}</span>
+              <span>
+                <strong>{r.step}.</strong> {r.title}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </main>
+  );
+}
