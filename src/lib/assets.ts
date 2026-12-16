@@ -7,11 +7,13 @@ export interface Asset {
   name: string;
   assetClass: AssetClass;
   currency: "USD" | "IDR";
+  /** CoinGecko coin id (crypto only), used for free public price data. */
+  coingeckoId?: string;
 }
 
 export const DEFAULT_WATCHLIST: Asset[] = [
-  { symbol: "BTC", name: "Bitcoin", assetClass: "crypto", currency: "USD" },
-  { symbol: "ETH", name: "Ethereum", assetClass: "crypto", currency: "USD" },
+  { symbol: "BTC", name: "Bitcoin", assetClass: "crypto", currency: "USD", coingeckoId: "bitcoin" },
+  { symbol: "ETH", name: "Ethereum", assetClass: "crypto", currency: "USD", coingeckoId: "ethereum" },
   { symbol: "AAPL", name: "Apple", assetClass: "us-stock", currency: "USD" },
   { symbol: "MSFT", name: "Microsoft", assetClass: "us-stock", currency: "USD" },
   { symbol: "NVDA", name: "NVIDIA", assetClass: "us-stock", currency: "USD" },

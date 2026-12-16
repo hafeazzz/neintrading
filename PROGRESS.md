@@ -2,6 +2,20 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:31 WIB — Step 2 (increment 1): crypto prices
+
+**Added**
+- `src/lib/prices/crypto.ts`: crypto prices (USD, IDR, 24h change) from CoinGecko's free public API, no key, read-only market data. Never throws: timeouts, HTTP errors and malformed data come back as an `error` message. Only numeric fields are read from the response.
+- `src/lib/prices/cached.ts`: cached with `"use cache"` + `cacheLife("minutes")`, so it refreshes about once a minute and doesn't hit the API on every request.
+- Home page "Harga kripto" table for BTC and ETH, with a fallback message when data is unavailable.
+- `coingeckoId` field on assets.
+- 7 new mocked tests (13 total). `npm test`, `npm run lint` and `npm run build` pass.
+
+**Note:** this was done in the original session at the owner's request, because scheduled runs could not push (403: no push access for the routine).
+
+**Next (step 2, increment 2)**
+- US stock prices from a free public source with no key (e.g. Stooq CSV quotes, or Yahoo Finance chart endpoint as a fallback), behind the same `PriceResult` shape, cached and failing gracefully, with mocked tests. IDX stocks (`.JK`) after that.
+
 ## 2026-12-13 23:40 WIB — Step 1: Setup ✅
 
 **Added**
