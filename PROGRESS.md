@@ -2,6 +2,17 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:53 WIB — Step 6 (increment 2): strategy ranking — Step 6 complete ✅
+
+**Added**
+- `src/lib/ranking/strategies.ts`: runs the buy & hold, SMA 20/50 and RSI 30/55 backtests for every asset and scores each asset × strategy with the same risk-adjusted score (Sharpe, Sortino, CAGR, max drawdown of the equity curve, 0.25% fee per side). `bestStrategyPerAsset` picks the top one per asset.
+- `/peringkat` now has a "Peringkat strategi" section: best strategy per asset, plus all combinations in a collapsible table (trades and time in market shown), with a note that past winners often don't win again.
+- Home page roadmap marks step 6 done.
+- 4 new tests (80 total), all offline. `npm test`, `npm run lint` and `npm run build` pass.
+
+**Next (step 7, increment 1)**
+- Saved settings: remember the owner's DCA defaults (monthly amount, loss tolerance) and preferred watchlist in the browser (localStorage, no account, no server storage), with tests for the pure load/save/validate helpers. Then dashboard polish and alerts (in-app price/RSI threshold alerts; no paid notification services).
+
 ## 2026-12-16 11:51 WIB — Step 6 (increment 1): asset ranking page
 
 **Added**
