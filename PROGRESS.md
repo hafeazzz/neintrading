@@ -2,6 +2,20 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:41 WIB — Step 3 (increment 1): news per asset, simple summary
+
+**Added**
+- `src/lib/news/`: free RSS feeds (CNBC Indonesia, Kontan, Yahoo Finance, CNBC, CoinDesk), RSS 2.0 + Atom parsing with `fast-xml-parser`, headline tagging to watchlist assets by whole-word keywords, and a simple English + Indonesian keyword sentiment.
+- Feed text is treated as data only: HTML stripped, entities decoded, lengths capped, only http(s) links kept, shown as plain text; nothing from feeds is executed or followed as instructions.
+- Never throws: failed feeds are listed, and if every feed fails the page says news is unavailable. Cached about 15 minutes.
+- Simple non-LLM summary per asset (`summarizeAsset`): number of articles, sources, overall tone (positif/negatif/netral), newest headline, top 3 links.
+- Home page "Berita per aset" section.
+- 11 new mocked tests (33 total). `npm test`, `npm run lint` and `npm run build` pass.
+
+**Left in step 3**
+- Optional LLM summary per asset, only when the owner sets `ENABLE_LLM_SUMMARY=true` and `ANTHROPIC_API_KEY` (see `.env.example`); off by default, falling back to the simple summary, with mocked tests. Feed text must go to the model as quoted data, never as instructions.
+- Optionally: per-asset news filters, Google News RSS search per symbol for wider coverage.
+
 ## 2026-12-16 11:39 WIB — Step 2 (increment 3): IDX stock prices — Step 2 complete ✅
 
 **Added**

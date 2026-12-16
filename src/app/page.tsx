@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import { CryptoPrices } from "./crypto-prices";
 import { StockPrices } from "./stock-prices";
+import { AssetNews } from "./asset-news";
 import { ASSET_CLASS_LABEL, DEFAULT_WATCHLIST, assetsByClass, type AssetClass } from "@/lib/assets";
 
 const ROADMAP = [
   { step: 1, title: "Setup: Next.js, README, ROADMAP, PROGRESS, tes", done: true },
   { step: 2, title: "Watchlist harga (kripto, saham AS, saham IDX) dari data publik gratis", done: true },
-  { step: 3, title: "Ringkasan berita per aset dari RSS gratis", done: false },
+  { step: 3, title: "Ringkasan berita per aset dari RSS gratis — ringkasan sederhana sudah, ringkasan AI opsional menyusul", done: false },
   { step: 4, title: "Analisis: SMA/EMA, RSI, MACD, volatilitas, drawdown + grafik", done: false },
   { step: 5, title: "Simulasi: backtest, simulator DCA (Rp1.000.000/bulan), Monte Carlo", done: false },
   { step: 6, title: "Peringkat berdasarkan return yang disesuaikan risiko", done: false },
@@ -70,6 +71,13 @@ export default function Home() {
         <h2 className="mb-3 text-xl font-semibold">Harga saham IDX</h2>
         <Suspense fallback={<p className="text-sm text-zinc-500">Memuat harga…</p>}>
           <StockPrices assetClass="idx-stock" label="saham IDX" />
+        </Suspense>
+      </section>
+
+      <section className="mb-10 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+        <h2 className="mb-3 text-xl font-semibold">Berita per aset</h2>
+        <Suspense fallback={<p className="text-sm text-zinc-500">Memuat berita…</p>}>
+          <AssetNews />
         </Suspense>
       </section>
 
