@@ -1,12 +1,24 @@
-import { formatPct, formatWIB } from "@/lib/format";
-import { getUsStockPrices } from "@/lib/prices/cached";
+import type { AssetClass } from "@/lib/assets";
+import { formatIDR, formatPct, formatWIB } from "@/lib/format";
+import { getIdxStockPrices, getUsStockPrices } from "@/lib/prices/cached";
 
-export async function UsStockPrices() {
-  const result = await getUsStockPrices();
+/** Format a price in its own currency: Rupiah for IDX, otherwise the currency code. */
+export function formatPrice(price: number, currency: string): string {
+  if (currency === "IDR") return formatIDR(price);
+  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(price);
+}
+
+const LOADERS: Partial<Record<AssetClass, () => ReturnType<typeof getUsStockPrices>>> = {
+  "us-stock": getUsStockPrices,
+  "idx-stock": getIdxStockPrices,
+};
+
+export async function StockPrices({ assetClass, label }: { assetClass: "us-stock" | "idx-stock"; label: string }) {
+  const result = await LOADERS[assetClass]!();
   if (result.error || result.quotes.length === 0) {
     return (
       <p className="text-sm text-zinc-500">
-        Data harga saham AS tidak tersedia saat ini{result.error ? ` (${result.error})` : ""}. Coba lagi nanti.
+        Data harga {label} tidak tersedia saat ini{result.error ? ` (${result.error})` : ""}. Coba lagi nanti.
       </p>
     );
   }
@@ -24,9 +36,7 @@ export async function UsStockPrices() {
           {result.quotes.map((q) => (
             <tr key={q.symbol} className="border-t border-zinc-200 dark:border-zinc-800">
               <td className="py-1 font-mono">{q.symbol}</td>
-              <td className="py-1 text-right tabular-nums">
-                {new Intl.NumberFormat("en-US", { style: "currency", currency: q.currency }).format(q.price)}
-              </td>
+              <td className="py-1 text-right tabular-nums">{formatPrice(q.price, q.currency)}</td>
               <td
                 className={`py-1 text-right tabular-nums ${
                   (q.changePct ?? 0) >= 0 ? "text-emerald-600" : "text-red-600"

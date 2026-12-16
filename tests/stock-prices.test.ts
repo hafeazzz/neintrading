@@ -64,3 +64,13 @@ describe("fetchStockPrices", () => {
     expect(r.error).not.toBeNull();
   });
 });
+
+describe("IDX stocks", () => {
+  it("loads IDX stocks with their Rupiah prices", async () => {
+    const fetchMock = vi.fn().mockImplementation(async () => jsonResponse(chart(9875, 9800, "IDR")));
+    const r = await fetchStockPrices(DEFAULT_WATCHLIST, "idx-stock", fetchMock, fixedNow);
+    expect(r.quotes.map((q) => q.symbol)).toEqual(["BBCA.JK", "BBRI.JK", "TLKM.JK"]);
+    expect(r.quotes.every((q) => q.currency === "IDR" && q.price === 9875)).toBe(true);
+    for (const [url] of fetchMock.mock.calls) expect(String(url)).toMatch(/\.JK\?/);
+  });
+});

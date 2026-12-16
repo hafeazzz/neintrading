@@ -17,3 +17,10 @@ export async function getUsStockPrices(): Promise<StockPriceResult> {
   cacheLife("minutes");
   return fetchStockPrices(DEFAULT_WATCHLIST, "us-stock");
 }
+
+/** Cached IDX (Bursa Efek Indonesia) stock prices in Rupiah for the default watchlist. */
+export async function getIdxStockPrices(): Promise<StockPriceResult> {
+  "use cache";
+  cacheLife("minutes");
+  return fetchStockPrices(DEFAULT_WATCHLIST, "idx-stock");
+}

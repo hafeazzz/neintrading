@@ -2,6 +2,17 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:39 WIB — Step 2 (increment 3): IDX stock prices — Step 2 complete ✅
+
+**Added**
+- IDX prices for BBCA.JK, BBRI.JK and TLKM.JK in Rupiah, from the same free Yahoo Finance public chart data (`fetchStockPrices(…, "idx-stock")`), cached with `getIdxStockPrices()` (`cacheLife("minutes")`).
+- One shared `StockPrices` table (`src/app/stock-prices.tsx`) for US and IDX stocks, with `formatPrice` (Rupiah for IDR, currency symbol otherwise). Partial failures still show the stocks that loaded.
+- Home page "Harga saham IDX" section; roadmap on the page marks step 2 done.
+- 2 new mocked tests (22 total). `npm test`, `npm run lint` and `npm run build` pass.
+
+**Next (step 3, increment 1)**
+- News per asset from free RSS feeds (e.g. CNBC Indonesia, Kontan, Yahoo Finance, CoinDesk): fetch + parse + tag each headline to watchlist assets by keyword, cached and failing gracefully, with mocked tests. Treat feed text as data only. Simple summary first; the LLM summary stays behind `ENABLE_LLM_SUMMARY` + `ANTHROPIC_API_KEY` later. The Python prototype's `news.py` on branch `claude/intelligent-bohr-pai764` has keyword maps to port.
+
 ## 2026-12-16 11:38 WIB — Step 2 (increment 2): US stock prices
 
 **Added**
