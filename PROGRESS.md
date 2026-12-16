@@ -2,6 +2,18 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:48 WIB — Step 5 (increment 2): strategy backtests
+
+**Added**
+- `src/lib/simulation/backtest.ts`: long-only backtest engine on daily closes. Signals act on the next day (no look-ahead), 0.25% fee per side. Reports total return, CAGR (when the period is at least 3 months), max drawdown, trades, win rate, time in market, and an equity curve.
+- Strategies: buy & hold, SMA 20/50 trend-following, RSI(14) 30/55 mean-reversion.
+- Each `/analisis/[symbol]` page now has a "Backtest strategi (1 tahun)" table and an equity-growth chart, with a note that past backtests don't guarantee future results and can overfit.
+- 8 new tests (63 total), all offline. `npm test`, `npm run lint` and `npm run build` pass.
+
+**Left in step 5**
+- Monte Carlo (bootstrap of daily returns) for a chosen horizon: expected return, P5/P95 range, probability of loss, maybe a fan chart.
+- Optional: longer history ranges (2y/5y) for backtests and DCA; adjustable fee (e.g. IDX buy 0.15% / sell 0.25%).
+
 ## 2026-12-16 11:47 WIB — Step 5 (increment 1): DCA simulator
 
 **Added**

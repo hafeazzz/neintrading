@@ -6,6 +6,7 @@ import { ASSET_CLASS_LABEL, DEFAULT_WATCHLIST } from "@/lib/assets";
 import { analysisSeries, analysisSnapshot } from "@/lib/analysis/summary";
 import { formatPct } from "@/lib/format";
 import { getHistory } from "@/lib/prices/cached";
+import { backtestAll, DEFAULT_FEE } from "@/lib/simulation/backtest";
 import { formatPrice } from "@/app/stock-prices";
 
 export function generateStaticParams() {
@@ -83,6 +84,67 @@ async function Analysis({ symbol, periodsPerYear }: { symbol: string; periodsPer
         ]} />
       <LineChart title="Drawdown dari puncak" dates={h.dates} height={140} yMax={0} format={(v) => formatPct(v, 0)}
         lines={[{ label: "Drawdown", values: s.drawdown, color: "#dc2626" }]} />
+      <Backtests closes={h.closes} dates={h.dates} periodsPerYear={periodsPerYear} />
     </div>
+  );
+}
+
+const STRATEGY_COLORS: Record<string, string> = { "buy-hold": "#71717a", "sma-20-50": "#2563eb", "rsi-30-55": "#f59e0b" };
+
+function Backtests({ closes, dates, periodsPerYear }: { closes: number[]; dates: string[]; periodsPerYear: number }) {
+  const results = backtestAll(closes, periodsPerYear);
+  if (results.length === 0) return null;
+  const pct = (v: number | null) => (v === null ? "–" : formatPct(v, 1));
+  return (
+    <section className="mt-10">
+      <h2 className="mb-1 text-xl font-semibold">Backtest strategi (1 tahun)</h2>
+      <p className="mb-3 text-sm text-zinc-500">
+        Strategi sederhana dibandingkan dengan beli &amp; tahan, dengan biaya {formatPct(DEFAULT_FEE, 2).replace("+", "")} per
+        transaksi. Sinyal dieksekusi keesokan harinya.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="text-left text-zinc-500">
+            <tr>
+              <th className="py-1 font-normal">Strategi</th>
+              <th className="py-1 text-right font-normal">Return</th>
+              <th className="py-1 text-right font-normal">CAGR</th>
+              <th className="py-1 text-right font-normal">Max DD</th>
+              <th className="py-1 text-right font-normal">Transaksi</th>
+              <th className="py-1 text-right font-normal">Menang</th>
+              <th className="py-1 text-right font-normal">Waktu di pasar</th>
+            </tr>
+          </thead>
+          <tbody>
+            {results.map((r) => (
+              <tr key={r.id} className="border-t border-zinc-200 dark:border-zinc-800" title={r.description}>
+                <td className="py-1">
+                  {r.name}
+                  <div className="text-xs text-zinc-500">{r.description}</div>
+                </td>
+                <td className={`py-1 text-right tabular-nums ${r.totalReturn >= 0 ? "text-emerald-600" : "text-red-600"}`}>{pct(r.totalReturn)}</td>
+                <td className="py-1 text-right tabular-nums">{pct(r.cagr)}</td>
+                <td className="py-1 text-right tabular-nums">{pct(r.maxDrawdown)}</td>
+                <td className="py-1 text-right tabular-nums">{r.trades}</td>
+                <td className="py-1 text-right tabular-nums">{r.winRate === null ? "–" : `${Math.round(r.winRate * 100)}%`}</td>
+                <td className="py-1 text-right tabular-nums">{Math.round(r.exposure * 100)}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-4">
+        <LineChart
+          title="Pertumbuhan modal (1 = modal awal)"
+          dates={dates}
+          format={(v) => v.toFixed(2)}
+          guides={[1]}
+          lines={results.map((r) => ({ label: r.name, values: r.equity, color: STRATEGY_COLORS[r.id] ?? "#000", dashed: r.id === "buy-hold" }))}
+        />
+      </div>
+      <p className="text-xs text-zinc-500">
+        Hasil backtest masa lalu tidak menjamin hasil di masa depan dan rentan &quot;terlalu pas&quot; dengan data lama.
+      </p>
+    </section>
   );
 }
