@@ -77,3 +77,9 @@ export function dcaQuery(s: Settings, symbol?: string): string {
   if (symbol) p.set("symbol", symbol);
   return p.toString();
 }
+
+/** Which of `symbols` the watchlist keeps, and how many it hides. */
+export function splitByWatchlist(watchlist: string[], symbols: string[]): { shown: string[]; hidden: string[] } {
+  const keep = new Set(watchlist);
+  return { shown: symbols.filter((s) => keep.has(s)), hidden: symbols.filter((s) => !keep.has(s)) };
+}

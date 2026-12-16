@@ -1,3 +1,4 @@
+import { HiddenNote, WatchlistOnly } from "@/components/watchlist-only";
 import type { AssetClass } from "@/lib/assets";
 import { formatIDR, formatPct, formatWIB } from "@/lib/format";
 import { getIdxStockPrices, getUsStockPrices } from "@/lib/prices/cached";
@@ -24,7 +25,7 @@ export async function StockPrices({ assetClass, label }: { assetClass: "us-stock
   }
   return (
     <div>
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto"><table className="w-full min-w-[22rem] text-sm">
         <thead className="text-left text-zinc-500">
           <tr>
             <th className="py-1 font-normal">Saham</th>
@@ -34,7 +35,7 @@ export async function StockPrices({ assetClass, label }: { assetClass: "us-stock
         </thead>
         <tbody>
           {result.quotes.map((q) => (
-            <tr key={q.symbol} className="border-t border-zinc-200 dark:border-zinc-800">
+            <WatchlistOnly key={q.symbol} symbol={q.symbol}><tr className="border-t border-zinc-200 dark:border-zinc-800">
               <td className="py-1 font-mono">{q.symbol}</td>
               <td className="py-1 text-right tabular-nums">{formatPrice(q.price, q.currency)}</td>
               <td
@@ -44,10 +45,11 @@ export async function StockPrices({ assetClass, label }: { assetClass: "us-stock
               >
                 {q.changePct === null ? "–" : formatPct(q.changePct)}
               </td>
-            </tr>
+            </tr></WatchlistOnly>
           ))}
         </tbody>
-      </table>
+      </table></div>
+      <HiddenNote symbols={result.quotes.map((q) => q.symbol)} />
       {result.failed.length > 0 && (
         <p className="mt-2 text-xs text-amber-700">Gagal dimuat: {result.failed.join(", ")}</p>
       )}

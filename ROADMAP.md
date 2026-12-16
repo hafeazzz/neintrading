@@ -8,7 +8,7 @@ Work proceeds in order, one small increment per run. Each step may span several 
 4. **Analysis** — SMA/EMA, RSI, MACD, volatility, drawdown, with charts.
 5. **Simulation** — backtests and a DCA simulator (default Rp1.000.000/month, adjustable, loss-tolerance setting), plus Monte Carlo.
 6. **Ranking** — rank assets/strategies by risk-adjusted return (Sharpe, Sortino, max drawdown, CAGR) with a clear "past results are no guarantee" note.
-7. **Later** — dashboard polish, saved settings, alerts; optional AI news summary (deferred from step 3).
+7. **Later** — dashboard polish, saved settings, alerts (done); optional AI news summary (deferred from step 3).
 
 ## Rules for every run
 

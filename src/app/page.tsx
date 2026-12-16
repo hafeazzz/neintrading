@@ -4,6 +4,10 @@ import { CryptoPrices } from "./crypto-prices";
 import { StockPrices } from "./stock-prices";
 import { WatchlistCards } from "./watchlist-cards";
 import { AssetNews } from "./asset-news";
+import { WatchlistAny } from "@/components/watchlist-only";
+import { DEFAULT_WATCHLIST, type AssetClass } from "@/lib/assets";
+
+const symbolsOf = (cls: AssetClass) => DEFAULT_WATCHLIST.filter((a) => a.assetClass === cls).map((a) => a.symbol);
 
 const ROADMAP = [
   { step: 1, title: "Setup: Next.js, README, ROADMAP, PROGRESS, tes", done: true },
@@ -12,14 +16,14 @@ const ROADMAP = [
   { step: 4, title: "Analisis: SMA/EMA, RSI, MACD, volatilitas, drawdown + grafik — klik simbol di watchlist", done: true },
   { step: 5, title: "Simulasi: simulator DCA (Rp1.000.000/bulan), backtest, Monte Carlo", done: true },
   { step: 6, title: "Peringkat aset dan strategi berdasarkan return yang disesuaikan risiko", done: true },
-  { step: 7, title: "Polesan dashboard, pengaturan tersimpan (sudah), alert (sudah)", done: false },
+  { step: 7, title: "Polesan dashboard (menu, watchlist di semua bagian, tampilan HP), pengaturan tersimpan, alert", done: true },
 ];
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-12">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
       <header className="mb-8">
-        <h1 className="text-3xl font-semibold tracking-tight">neintrading</h1>
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">neintrading</h1>
         <p className="mt-2 text-zinc-600 dark:text-zinc-400">
           Aplikasi riset trading pribadi. Hanya menganalisis dan memberi saran.
         </p>
@@ -42,26 +46,32 @@ export default function Home() {
         <WatchlistCards />
       </section>
 
+      <WatchlistAny symbols={symbolsOf("crypto")}>
       <section className="mb-10 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
         <h2 className="mb-3 text-xl font-semibold">Harga kripto</h2>
         <Suspense fallback={<p className="text-sm text-zinc-500">Memuat harga…</p>}>
           <CryptoPrices />
         </Suspense>
       </section>
+      </WatchlistAny>
 
+      <WatchlistAny symbols={symbolsOf("us-stock")}>
       <section className="mb-10 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
         <h2 className="mb-3 text-xl font-semibold">Harga saham AS</h2>
         <Suspense fallback={<p className="text-sm text-zinc-500">Memuat harga…</p>}>
           <StockPrices assetClass="us-stock" label="saham AS" />
         </Suspense>
       </section>
+      </WatchlistAny>
 
+      <WatchlistAny symbols={symbolsOf("idx-stock")}>
       <section className="mb-10 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
         <h2 className="mb-3 text-xl font-semibold">Harga saham IDX</h2>
         <Suspense fallback={<p className="text-sm text-zinc-500">Memuat harga…</p>}>
           <StockPrices assetClass="idx-stock" label="saham IDX" />
         </Suspense>
       </section>
+      </WatchlistAny>
 
       <section className="mb-10 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
         <h2 className="mb-3 text-xl font-semibold">Berita per aset</h2>

@@ -1,3 +1,4 @@
+import { HiddenNote, WatchlistOnly } from "@/components/watchlist-only";
 import { DEFAULT_WATCHLIST } from "@/lib/assets";
 import { formatWIB } from "@/lib/format";
 import { getNews } from "@/lib/news/cached";
@@ -19,7 +20,7 @@ export async function AssetNews() {
     <div>
       <ul className="space-y-4">
         {summaries.map((s) => (
-          <li key={s.symbol}>
+          <WatchlistOnly key={s.symbol} symbol={s.symbol}><li>
             <div className="flex items-center gap-2">
               <span className="font-mono font-medium">{s.symbol}</span>
               <span className={`rounded px-1.5 py-0.5 text-xs ${MOOD_STYLE[s.mood]}`}>{s.mood}</span>
@@ -38,9 +39,10 @@ export async function AssetNews() {
                 ))}
               </ul>
             )}
-          </li>
+          </li></WatchlistOnly>
         ))}
       </ul>
+      <HiddenNote symbols={summaries.map((s) => s.symbol)} />
       <p className="mt-3 text-xs text-zinc-500">
         Ringkasan sederhana dari judul berita RSS gratis (tanpa AI); nada positif/negatif dihitung dari kata kunci dan
         bisa keliru. {news.failedSources.length > 0 && `Gagal dimuat: ${news.failedSources.join(", ")}. `}

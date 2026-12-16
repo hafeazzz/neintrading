@@ -20,7 +20,7 @@ export default async function AnalysisPage({ params }: PageProps<"/analisis/[sym
   const asset = DEFAULT_WATCHLIST.find((a) => a.symbol === symbol);
   if (!asset) notFound();
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-12">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
       <Link href="/" className="text-sm text-zinc-500 hover:underline">← Kembali</Link>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">
         {asset.name} <span className="font-mono text-xl text-zinc-500">{asset.symbol}</span>

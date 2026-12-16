@@ -2,6 +2,17 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 12:03 WIB — Step 7 (increment 3): dashboard polish; step 7 complete
+
+**Added**
+- Top menu bar on every page (`src/components/site-nav.tsx`, links in `src/lib/nav.ts`): Beranda, Peringkat, Simulasi, Alert, Pengaturan, with the current page highlighted. It stays at the top and scrolls sideways on narrow screens.
+- Home page price tables (crypto, US, IDX) and per-asset news now follow the saved watchlist. Hidden assets are listed in a small note, and a whole price section disappears when none of its assets are on the watchlist (`src/components/watchlist-only.tsx`, `splitByWatchlist` in settings). Before settings load, everything shows.
+- Mobile layout: smaller page padding and heading on phones, price tables scroll sideways instead of widening the page.
+- 5 new tests (97 total), all offline. `npm test`, `npm run lint` and `npm run build` pass. Checked in a real browser at iPhone 13 size (Playwright, `next start`): no page is wider than the screen on any route, the menu highlights the right page and navigates, and with a watchlist of BTC + BBCA.JK the US-stock section is hidden. No page errors. Live prices and news could not be loaded here (no access to the data sites), so row-by-row filtering with real data is untested.
+
+**Left**
+- All seven roadmap steps are done. Optional later: AI news summary behind `ENABLE_LLM_SUMMARY` (deferred from step 3), more than one year of history, adjustable fees, filtering the ranking page by watchlist.
+
 ## 2026-12-16 11:58 WIB — Step 7 (increment 2): price & RSI alerts
 
 **Added**

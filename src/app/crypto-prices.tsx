@@ -1,3 +1,4 @@
+import { HiddenNote, WatchlistOnly } from "@/components/watchlist-only";
 import { formatIDR, formatPct, formatWIB } from "@/lib/format";
 import { getCryptoPrices } from "@/lib/prices/cached";
 
@@ -14,7 +15,7 @@ export async function CryptoPrices() {
   }
   return (
     <div>
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto"><table className="w-full min-w-[22rem] text-sm">
         <thead className="text-left text-zinc-500">
           <tr>
             <th className="py-1 font-normal">Aset</th>
@@ -25,7 +26,7 @@ export async function CryptoPrices() {
         </thead>
         <tbody>
           {result.quotes.map((q) => (
-            <tr key={q.symbol} className="border-t border-zinc-200 dark:border-zinc-800">
+            <WatchlistOnly key={q.symbol} symbol={q.symbol}><tr className="border-t border-zinc-200 dark:border-zinc-800">
               <td className="py-1 font-mono">{q.symbol}</td>
               <td className="py-1 text-right tabular-nums">{usd.format(q.priceUsd)}</td>
               <td className="py-1 text-right tabular-nums">{q.priceIdr === null ? "–" : formatIDR(q.priceIdr)}</td>
@@ -36,10 +37,11 @@ export async function CryptoPrices() {
               >
                 {q.change24h === null ? "–" : formatPct(q.change24h)}
               </td>
-            </tr>
+            </tr></WatchlistOnly>
           ))}
         </tbody>
-      </table>
+      </table></div>
+      <HiddenNote symbols={result.quotes.map((q) => q.symbol)} />
       <p className="mt-2 text-xs text-zinc-500">
         Sumber: {result.source} (data publik gratis) · diperbarui {formatWIB(new Date(result.fetchedAt))}
       </p>
