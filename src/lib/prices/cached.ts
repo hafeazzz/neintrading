@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import { DEFAULT_WATCHLIST } from "@/lib/assets";
 import { fetchCryptoPrices } from "./crypto";
 import { fetchStockPrices } from "./stocks";
+import { fetchHistory, type PriceHistory } from "./history";
 import type { PriceResult, StockPriceResult } from "./types";
 
 /** Cached crypto prices for the default watchlist (refreshed about every minute, see `minutes` profile). */
@@ -23,4 +24,12 @@ export async function getIdxStockPrices(): Promise<StockPriceResult> {
   "use cache";
   cacheLife("minutes");
   return fetchStockPrices(DEFAULT_WATCHLIST, "idx-stock");
+}
+
+/** Cached ~1 year of daily closes for one watchlist asset, refreshed about hourly. */
+export async function getHistory(symbol: string): Promise<PriceHistory | null> {
+  "use cache";
+  cacheLife("hours");
+  const asset = DEFAULT_WATCHLIST.find((a) => a.symbol === symbol);
+  return asset ? fetchHistory(asset) : null;
 }

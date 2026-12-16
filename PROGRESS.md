@@ -2,6 +2,24 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:44 WIB — Step 4: analysis with charts ✅ (step 3 AI summary deferred)
+
+**Decision:** the owner chose to skip step 3's optional AI summary for now and move to step 4. Step 3 is marked done with the AI summary deferred to "Later".
+
+**Added**
+- `src/lib/analysis/indicators.ts`: SMA, EMA, RSI (Wilder), MACD (12/26/9), returns, annualized volatility, drawdown series, max drawdown. Pure functions.
+- `src/lib/analysis/summary.ts`: latest values plus plain-language notes (trend from SMA20 vs SMA50, RSI overbought/oversold, MACD vs signal, distance from 1-year peak). Descriptive, not advice.
+- `src/lib/prices/history.ts`: ~1 year of daily closes from Yahoo Finance's free public chart data (crypto as `BTC-USD`, `ETH-USD`), cached about hourly, never throws.
+- `src/components/line-chart.tsx`: small server-rendered SVG line chart (no chart library, no client JS).
+- New page `/analisis/[symbol]` for every watchlist asset (prerendered): stat cards, notes, and charts for price + SMA20/SMA50/EMA20, RSI with 30/70 lines, MACD + signal, drawdown. Watchlist symbols on the home page link to it.
+- 15 new tests (48 total), all offline. `npm test`, `npm run lint` and `npm run build` pass.
+
+**Next (step 5, increment 1)**
+- DCA simulator: monthly amount (default Rp1.000.000, adjustable), start date, loss-tolerance setting; simulate on the 1-year history (later: longer ranges), show invested vs value, return, worst drawdown and whether loss tolerance was breached. Pure function + mocked tests first, then a simple form page.
+
+**Later (added)**
+- Step 3: optional AI news summary behind `ENABLE_LLM_SUMMARY` + `ANTHROPIC_API_KEY` (off by default).
+
 ## 2026-12-16 11:41 WIB — Step 3 (increment 1): news per asset, simple summary
 
 **Added**

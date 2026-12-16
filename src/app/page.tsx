@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { CryptoPrices } from "./crypto-prices";
 import { StockPrices } from "./stock-prices";
@@ -7,8 +8,8 @@ import { ASSET_CLASS_LABEL, DEFAULT_WATCHLIST, assetsByClass, type AssetClass } 
 const ROADMAP = [
   { step: 1, title: "Setup: Next.js, README, ROADMAP, PROGRESS, tes", done: true },
   { step: 2, title: "Watchlist harga (kripto, saham AS, saham IDX) dari data publik gratis", done: true },
-  { step: 3, title: "Ringkasan berita per aset dari RSS gratis — ringkasan sederhana sudah, ringkasan AI opsional menyusul", done: false },
-  { step: 4, title: "Analisis: SMA/EMA, RSI, MACD, volatilitas, drawdown + grafik", done: false },
+  { step: 3, title: "Ringkasan berita per aset dari RSS gratis (ringkasan AI opsional ditunda)", done: true },
+  { step: 4, title: "Analisis: SMA/EMA, RSI, MACD, volatilitas, drawdown + grafik — klik simbol di watchlist", done: true },
   { step: 5, title: "Simulasi: backtest, simulator DCA (Rp1.000.000/bulan), Monte Carlo", done: false },
   { step: 6, title: "Peringkat berdasarkan return yang disesuaikan risiko", done: false },
   { step: 7, title: "Polesan dashboard, pengaturan tersimpan, alert", done: false },
@@ -43,7 +44,9 @@ export default function Home() {
               <ul className="space-y-1 text-sm">
                 {groups[cls].map((a) => (
                   <li key={a.symbol}>
-                    <span className="font-mono">{a.symbol}</span>{" "}
+                    <Link href={`/analisis/${encodeURIComponent(a.symbol)}`} className="font-mono underline-offset-2 hover:underline">
+                      {a.symbol}
+                    </Link>{" "}
                     <span className="text-zinc-500">{a.name}</span>
                   </li>
                 ))}
