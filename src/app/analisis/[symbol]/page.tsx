@@ -7,6 +7,7 @@ import { analysisSeries, analysisSnapshot } from "@/lib/analysis/summary";
 import { formatPct } from "@/lib/format";
 import { getHistory } from "@/lib/prices/cached";
 import { backtestAll, DEFAULT_FEE } from "@/lib/simulation/backtest";
+import { monteCarlo } from "@/lib/simulation/monte-carlo";
 import { formatPrice } from "@/app/stock-prices";
 
 export function generateStaticParams() {
@@ -85,6 +86,7 @@ async function Analysis({ symbol, periodsPerYear }: { symbol: string; periodsPer
       <LineChart title="Drawdown dari puncak" dates={h.dates} height={140} yMax={0} format={(v) => formatPct(v, 0)}
         lines={[{ label: "Drawdown", values: s.drawdown, color: "#dc2626" }]} />
       <Backtests closes={h.closes} dates={h.dates} periodsPerYear={periodsPerYear} />
+      <MonteCarlo closes={h.closes} periodsPerYear={periodsPerYear} />
     </div>
   );
 }
@@ -144,6 +146,76 @@ function Backtests({ closes, dates, periodsPerYear }: { closes: number[]; dates:
       </div>
       <p className="text-xs text-zinc-500">
         Hasil backtest masa lalu tidak menjamin hasil di masa depan dan rentan &quot;terlalu pas&quot; dengan data lama.
+      </p>
+    </section>
+  );
+}
+
+function MonteCarlo({ closes, periodsPerYear }: { closes: number[]; periodsPerYear: number }) {
+  const month = Math.round(periodsPerYear / 12);
+  const horizons = [
+    { label: "1 bulan", days: month },
+    { label: "3 bulan", days: month * 3 },
+    { label: "1 tahun", days: periodsPerYear },
+  ];
+  const results = horizons.map((h) => ({ ...h, r: monteCarlo(closes, h.days, { simulations: 2000 }) }));
+  const fan = results[1].r;
+  if (!fan) return null;
+  const pct = (v: number) => formatPct(v, 1);
+  const days = fan.fan.p50.map((_, i) => `hari ${i}`);
+  return (
+    <section className="mt-10">
+      <h2 className="mb-1 text-xl font-semibold">Monte Carlo: rentang hasil yang mungkin</h2>
+      <p className="mb-3 text-sm text-zinc-500">
+        2.000 skenario dibuat dengan mengacak ulang return harian 1 tahun terakhir. Ini gambaran rentang risiko dari
+        perilaku masa lalu, bukan ramalan.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="text-left text-zinc-500">
+            <tr>
+              <th className="py-1 font-normal">Jangka</th>
+              <th className="py-1 text-right font-normal">Skenario buruk (P5)</th>
+              <th className="py-1 text-right font-normal">Tengah (median)</th>
+              <th className="py-1 text-right font-normal">Skenario baik (P95)</th>
+              <th className="py-1 text-right font-normal">Peluang rugi</th>
+              <th className="py-1 text-right font-normal">Peluang rugi &gt;20%</th>
+            </tr>
+          </thead>
+          <tbody>
+            {results.map(({ label, r }) =>
+              r ? (
+                <tr key={label} className="border-t border-zinc-200 dark:border-zinc-800">
+                  <td className="py-1">{label}</td>
+                  <td className="py-1 text-right tabular-nums text-red-600">{pct(r.p5)}</td>
+                  <td className="py-1 text-right tabular-nums">{pct(r.median)}</td>
+                  <td className="py-1 text-right tabular-nums text-emerald-600">{pct(r.p95)}</td>
+                  <td className="py-1 text-right tabular-nums">{Math.round(r.probLoss * 100)}%</td>
+                  <td className="py-1 text-right tabular-nums">{Math.round(r.probBigLoss * 100)}%</td>
+                </tr>
+              ) : null,
+            )}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-4">
+        <LineChart
+          title="Kipas skenario 3 bulan (1 = nilai hari ini)"
+          dates={days}
+          guides={[1]}
+          format={(v) => v.toFixed(2)}
+          lines={[
+            { label: "P95", values: fan.fan.p95, color: "#10b981", dashed: true },
+            { label: "P75", values: fan.fan.p75, color: "#6ee7b7" },
+            { label: "Median", values: fan.fan.p50, color: "#2563eb" },
+            { label: "P25", values: fan.fan.p25, color: "#fca5a5" },
+            { label: "P5", values: fan.fan.p5, color: "#dc2626", dashed: true },
+          ]}
+        />
+      </div>
+      <p className="text-xs text-zinc-500">
+        Pasar bisa bergerak di luar rentang ini (kejadian ekstrem jarang muncul di data 1 tahun). Hasil masa lalu tidak
+        menjamin hasil di masa depan.
       </p>
     </section>
   );

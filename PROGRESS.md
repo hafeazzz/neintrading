@@ -2,6 +2,17 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:50 WIB — Step 5 (increment 3): Monte Carlo — Step 5 complete ✅
+
+**Added**
+- `src/lib/simulation/monte-carlo.ts`: bootstrap Monte Carlo of daily returns (2,000 scenarios, seeded so results are reproducible). Reports expected return, median, P5/P95, probability of loss, probability of a loss beyond 20%, and per-day percentile bands (P5/P25/P50/P75/P95).
+- Each `/analisis/[symbol]` page now has a "Monte Carlo" section: a table for 1 month, 3 months and 1 year (crypto uses 365 days a year, stocks 252), and a 3-month fan chart, with notes that it's not a forecast and extreme moves can fall outside the range.
+- Home page roadmap marks step 5 done.
+- 6 new tests (69 total), all offline. `npm test`, `npm run lint` and `npm run build` pass.
+
+**Next (step 6, increment 1)**
+- Ranking page: rank watchlist assets by risk-adjusted return over the past year (Sharpe, Sortino, max drawdown, CAGR), with a clear "past results are no guarantee" note. Start with a pure `rankAssets` function + mocked tests, then a `/peringkat` page. Later: rank strategies per asset too (reusing the backtests).
+
 ## 2026-12-16 11:48 WIB — Step 5 (increment 2): strategy backtests
 
 **Added**
