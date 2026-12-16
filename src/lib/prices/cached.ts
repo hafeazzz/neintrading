@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import { DEFAULT_WATCHLIST } from "@/lib/assets";
 import { fetchCryptoPrices } from "./crypto";
 import { fetchStockPrices } from "./stocks";
-import { fetchHistory, type PriceHistory } from "./history";
+import { fetchHistory, fetchUsdIdrHistory, type PriceHistory } from "./history";
 import type { PriceResult, StockPriceResult } from "./types";
 
 /** Cached crypto prices for the default watchlist (refreshed about every minute, see `minutes` profile). */
@@ -32,4 +32,11 @@ export async function getHistory(symbol: string): Promise<PriceHistory | null> {
   cacheLife("hours");
   const asset = DEFAULT_WATCHLIST.find((a) => a.symbol === symbol);
   return asset ? fetchHistory(asset) : null;
+}
+
+/** Cached USD→IDR daily rates for about a year, refreshed about hourly. */
+export async function getUsdIdrHistory(): Promise<PriceHistory> {
+  "use cache";
+  cacheLife("hours");
+  return fetchUsdIdrHistory();
 }

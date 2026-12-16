@@ -41,19 +41,34 @@ export function parseHistory(body: unknown): { dates: string[]; closes: number[]
   return out.closes.length ? out : null;
 }
 
-/** Fetch about a year of daily closes. Never throws. */
-export async function fetchHistory(asset: Asset, fetchImpl: FetchLike = fetch): Promise<PriceHistory> {
-  const empty = { symbol: asset.symbol, dates: [], closes: [], currency: asset.currency };
+/** Fetch about a year of daily closes for a Yahoo symbol. Never throws. */
+export async function fetchYahooHistory(
+  yahooSym: string,
+  displaySymbol: string,
+  currency: string,
+  fetchImpl: FetchLike = fetch,
+): Promise<PriceHistory> {
+  const empty = { symbol: displaySymbol, dates: [], closes: [], currency };
   try {
-    const res = await fetchImpl(buildHistoryUrl(yahooSymbol(asset)), {
+    const res = await fetchImpl(buildHistoryUrl(yahooSym), {
       headers: { accept: "application/json" },
       signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) return { ...empty, error: `Yahoo Finance merespons HTTP ${res.status}` };
     const parsed = parseHistory(await res.json());
     if (!parsed) return { ...empty, error: "Data riwayat harga kosong" };
-    return { symbol: asset.symbol, ...parsed, error: null };
+    return { symbol: displaySymbol, ...parsed, error: null };
   } catch (err) {
     return { ...empty, error: `Yahoo Finance tidak dapat dihubungi (${err instanceof Error ? err.message : String(err)})` };
   }
+}
+
+/** Fetch about a year of daily closes for a watchlist asset. Never throws. */
+export function fetchHistory(asset: Asset, fetchImpl: FetchLike = fetch): Promise<PriceHistory> {
+  return fetchYahooHistory(yahooSymbol(asset), asset.symbol, asset.currency, fetchImpl);
+}
+
+/** USD→IDR daily rate (Rupiah per 1 USD), Yahoo symbol "IDR=X". */
+export function fetchUsdIdrHistory(fetchImpl: FetchLike = fetch): Promise<PriceHistory> {
+  return fetchYahooHistory("IDR=X", "USDIDR", "IDR", fetchImpl);
 }

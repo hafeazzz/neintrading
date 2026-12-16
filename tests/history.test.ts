@@ -35,3 +35,14 @@ describe("history", () => {
     expect(bad.error).toContain("offline");
   });
 });
+
+import { fetchUsdIdrHistory } from "@/lib/prices/history";
+
+describe("USD/IDR history", () => {
+  it("requests the IDR=X symbol", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(body)));
+    const r = await fetchUsdIdrHistory(fetchMock);
+    expect(String(fetchMock.mock.calls[0][0])).toContain("/IDR%3DX?");
+    expect(r.symbol).toBe("USDIDR");
+  });
+});

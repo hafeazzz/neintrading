@@ -10,7 +10,7 @@ const ROADMAP = [
   { step: 2, title: "Watchlist harga (kripto, saham AS, saham IDX) dari data publik gratis", done: true },
   { step: 3, title: "Ringkasan berita per aset dari RSS gratis (ringkasan AI opsional ditunda)", done: true },
   { step: 4, title: "Analisis: SMA/EMA, RSI, MACD, volatilitas, drawdown + grafik — klik simbol di watchlist", done: true },
-  { step: 5, title: "Simulasi: backtest, simulator DCA (Rp1.000.000/bulan), Monte Carlo", done: false },
+  { step: 5, title: "Simulasi: simulator DCA (Rp1.000.000/bulan) sudah — backtest & Monte Carlo menyusul", done: false },
   { step: 6, title: "Peringkat berdasarkan return yang disesuaikan risiko", done: false },
   { step: 7, title: "Polesan dashboard, pengaturan tersimpan, alert", done: false },
 ];
@@ -82,6 +82,14 @@ export default function Home() {
         <Suspense fallback={<p className="text-sm text-zinc-500">Memuat berita…</p>}>
           <AssetNews />
         </Suspense>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="mb-2 text-xl font-semibold">Simulasi</h2>
+        <p className="text-sm">
+          <Link href="/simulasi" className="underline underline-offset-2">Simulator DCA</Link>: coba beli rutin tiap bulan
+          (default Rp1.000.000) di aset watchlist selama 1 tahun terakhir, dengan batas rugi yang bisa kamu atur.
+        </p>
       </section>
 
       <section>

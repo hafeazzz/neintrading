@@ -2,6 +2,19 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:47 WIB — Step 5 (increment 1): DCA simulator
+
+**Added**
+- `src/lib/simulation/dca.ts`: pure DCA simulation on daily closes. Buys a fixed Rupiah amount on the first trading day of each month, converts USD prices to Rupiah with the daily USD/IDR rate (carried forward on missing days), and reports total invested, final value, profit and return, worst paper result and its date, the first date the loss tolerance was breached, and max drawdown of portfolio value. `parseDcaParams` clamps form input (amount Rp10.000–Rp1.000.000.000, tolerance 1–90%, defaults Rp1.000.000 and 20%).
+- `fetchUsdIdrHistory` (Yahoo Finance `IDR=X`, free, no key) + cached `getUsdIdrHistory()`. If FX is unavailable the page says so and computes without FX changes.
+- New page `/simulasi` (GET form: asset, monthly amount, loss tolerance): a red/green loss-tolerance verdict, stat cards, and a chart of invested vs portfolio value. Linked from the home page. Notes that it's past data only, no orders, fees and taxes not included.
+- 7 new tests (55 total), all offline. `npm test`, `npm run lint` and `npm run build` pass; smoke-tested `/simulasi` with `next start` (graceful "data unavailable" message without network).
+
+**Left in step 5**
+- Backtests of simple strategies (e.g. SMA crossover, RSI mean-reversion vs buy & hold) per asset, with fees.
+- Monte Carlo (bootstrap of daily returns) for a chosen horizon: expected return, P5/P95 range, probability of loss.
+- Optional: longer history ranges (2y/5y) for the DCA simulator.
+
 ## 2026-12-16 11:44 WIB — Step 4: analysis with charts ✅ (step 3 AI summary deferred)
 
 **Decision:** the owner chose to skip step 3's optional AI summary for now and move to step 4. Step 3 is marked done with the AI summary deferred to "Later".
