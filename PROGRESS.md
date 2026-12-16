@@ -2,6 +2,17 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:38 WIB — Step 2 (increment 2): US stock prices
+
+**Added**
+- `src/lib/prices/stocks.ts`: stock prices (price, currency, change vs previous close) from Yahoo Finance's public chart endpoint, no key, read-only market data. One request per symbol in parallel; a symbol that fails is listed in `failed` while the others still show. Never throws. Only numeric/currency meta fields are read from the response.
+- `getUsStockPrices()` in `src/lib/prices/cached.ts`, cached with `cacheLife("minutes")`.
+- Home page "Harga saham AS" table for AAPL, MSFT, NVDA with a fallback message when data is unavailable.
+- 7 new mocked tests (20 total). `npm test`, `npm run lint` and `npm run build` pass.
+
+**Next (step 2, increment 3)**
+- IDX stock prices (`BBCA.JK`, `BBRI.JK`, `TLKM.JK`): reuse `fetchStockPrices(…, "idx-stock")`, show prices in Rupiah, plus mocked tests. That completes step 2.
+
 ## 2026-12-16 11:31 WIB — Step 2 (increment 1): crypto prices
 
 **Added**

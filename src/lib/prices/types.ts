@@ -13,3 +13,21 @@ export interface PriceResult {
   fetchedAt: string; // ISO timestamp
   error: string | null;
 }
+
+/** Quote for a stock, in the exchange's own currency (USD for US stocks, IDR for IDX). */
+export interface StockQuote {
+  symbol: string;
+  price: number;
+  currency: string;
+  /** Change since the previous close as a fraction. */
+  changePct: number | null;
+}
+
+export interface StockPriceResult {
+  quotes: StockQuote[];
+  /** Symbols that could not be loaded. */
+  failed: string[];
+  source: string;
+  fetchedAt: string;
+  error: string | null;
+}
