@@ -12,7 +12,7 @@ const ROADMAP = [
   { step: 4, title: "Analisis: SMA/EMA, RSI, MACD, volatilitas, drawdown + grafik — klik simbol di watchlist", done: true },
   { step: 5, title: "Simulasi: simulator DCA (Rp1.000.000/bulan), backtest, Monte Carlo", done: true },
   { step: 6, title: "Peringkat aset dan strategi berdasarkan return yang disesuaikan risiko", done: true },
-  { step: 7, title: "Polesan dashboard, pengaturan tersimpan (sudah), alert", done: false },
+  { step: 7, title: "Polesan dashboard, pengaturan tersimpan (sudah), alert (sudah)", done: false },
 ];
 
 export default function Home() {
@@ -68,6 +68,14 @@ export default function Home() {
         <Suspense fallback={<p className="text-sm text-zinc-500">Memuat berita…</p>}>
           <AssetNews />
         </Suspense>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="mb-2 text-xl font-semibold">Alert</h2>
+        <p className="text-sm">
+          <Link href="/alert" className="underline underline-offset-2">Alert harga &amp; RSI</Link>: dapat pemberitahuan
+          saat harga atau RSI melewati batas yang kamu pilih, selama aplikasi terbuka. Disimpan di browser ini saja.
+        </p>
       </section>
 
       <section className="mb-10">

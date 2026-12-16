@@ -1,4 +1,6 @@
 import { cacheLife } from "next/cache";
+import type { MarketSnapshot } from "@/lib/alerts/alerts";
+import { buildSnapshot } from "@/lib/alerts/snapshot";
 import { DEFAULT_WATCHLIST } from "@/lib/assets";
 import { fetchCryptoPrices } from "./crypto";
 import { fetchStockPrices } from "./stocks";
@@ -39,4 +41,17 @@ export async function getUsdIdrHistory(): Promise<PriceHistory> {
   "use cache";
   cacheLife("hours");
   return fetchUsdIdrHistory();
+}
+
+/** Price + RSI per watchlist asset for checking alerts (built from the cached data above). */
+export async function getMarketSnapshot(): Promise<MarketSnapshot> {
+  "use cache";
+  cacheLife("minutes");
+  const [crypto, us, idx, histories] = await Promise.all([
+    getCryptoPrices(),
+    getUsStockPrices(),
+    getIdxStockPrices(),
+    Promise.all(DEFAULT_WATCHLIST.map((a) => getHistory(a.symbol))),
+  ]);
+  return buildSnapshot(DEFAULT_WATCHLIST, crypto, [us, idx], histories);
 }

@@ -2,6 +2,19 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:58 WIB — Step 7 (increment 2): price & RSI alerts
+
+**Added**
+- `src/lib/alerts/alerts.ts`: alerts kept only in this browser (localStorage): "price above", "price below", "RSI(14) above", "RSI(14) below" per watchlist asset. Each fires once and can be re-armed. Validated on load (unknown symbols, bad kinds, RSI ≥ 100, non-positive prices, odd ids and duplicates are dropped; max 50). Missing data never fires an alert.
+- `src/lib/alerts/snapshot.ts` + cached `getMarketSnapshot()` + read-only `GET /api/snapshot`: price (live quote, else last daily close) and RSI(14) per asset, refreshed about every minute from the existing free data.
+- `AlertWatcher` in the root layout: while the app is open and there are active alerts, checks about every 5 minutes, shows a banner ("only a notification, no order is made"), and a browser notification if the owner allowed it (free, built into the browser).
+- New page `/alert` to add, re-arm and delete alerts and optionally allow browser notifications. Linked from the home page.
+- 7 new tests (92 total), all offline. `npm test`, `npm run lint` and `npm run build` pass. Checked in a real browser with a mocked snapshot: alerts are added, invalid ones rejected, they fire once with the right value, the banner shows on the home page, re-arm works, no page errors.
+
+**Left in step 7**
+- Dashboard polish: price tables and news follow the saved watchlist, a top navigation bar (Beranda, Peringkat, Simulasi, Alert, Pengaturan), and a mobile layout check.
+- Optional later: AI news summary (deferred from step 3), longer history ranges, adjustable fees.
+
 ## 2026-12-16 11:55 WIB — Step 7 (increment 1): saved settings
 
 **Added**
