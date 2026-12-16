@@ -2,6 +2,17 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:51 WIB — Step 6 (increment 1): asset ranking page
+
+**Added**
+- `src/lib/analysis/metrics.ts`: annualized Sharpe and Sortino (risk-free rate 0), CAGR (null under ~3 months), and a `performance()` bundle with total return and max drawdown.
+- `src/lib/ranking/rank.ts`: `rankAssets` scores each asset 0–100 as the average percentile of Sharpe, Sortino, CAGR and max drawdown (smaller drop = better), so no single metric dominates.
+- New page `/peringkat` (prerendered, refreshed about hourly from the cached 1-year histories): ranked table with score, Sharpe, Sortino, CAGR and max drawdown, a prominent "Hasil masa lalu tidak menjamin hasil di masa depan" note, a "how to read" section, and a list of assets that couldn't load. Linked from the home page.
+- 7 new tests (76 total), all offline. `npm test`, `npm run lint` and `npm run build` pass.
+
+**Left in step 6**
+- Rank strategies too: for each asset, rank buy & hold / SMA 20/50 / RSI 30/55 backtests by the same risk-adjusted measures (reuse `backtestAll` equity curves + `performance`), shown on `/peringkat`.
+
 ## 2026-12-16 11:50 WIB — Step 5 (increment 3): Monte Carlo — Step 5 complete ✅
 
 **Added**

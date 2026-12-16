@@ -11,7 +11,7 @@ const ROADMAP = [
   { step: 3, title: "Ringkasan berita per aset dari RSS gratis (ringkasan AI opsional ditunda)", done: true },
   { step: 4, title: "Analisis: SMA/EMA, RSI, MACD, volatilitas, drawdown + grafik — klik simbol di watchlist", done: true },
   { step: 5, title: "Simulasi: simulator DCA (Rp1.000.000/bulan), backtest, Monte Carlo", done: true },
-  { step: 6, title: "Peringkat berdasarkan return yang disesuaikan risiko", done: false },
+  { step: 6, title: "Peringkat aset berdasarkan return yang disesuaikan risiko — peringkat strategi menyusul", done: false },
   { step: 7, title: "Polesan dashboard, pengaturan tersimpan, alert", done: false },
 ];
 
@@ -82,6 +82,15 @@ export default function Home() {
         <Suspense fallback={<p className="text-sm text-zinc-500">Memuat berita…</p>}>
           <AssetNews />
         </Suspense>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="mb-2 text-xl font-semibold">Peringkat</h2>
+        <p className="text-sm">
+          <Link href="/peringkat" className="underline underline-offset-2">Peringkat aset</Link>: urutan watchlist
+          berdasarkan Sharpe, Sortino, CAGR dan max drawdown setahun terakhir. Hasil masa lalu tidak menjamin hasil di
+          masa depan.
+        </p>
       </section>
 
       <section className="mb-10">
