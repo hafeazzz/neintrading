@@ -2,6 +2,20 @@
 
 Newest entries first. Times are in WIB (Asia/Jakarta).
 
+## 2026-12-16 11:55 WIB — Step 7 (increment 1): saved settings
+
+**Added**
+- `src/lib/settings/settings.ts`: settings kept only in this browser's localStorage (no account, nothing sent to a server): DCA monthly amount, loss tolerance and which watchlist assets to show. Everything read back is validated field by field (unknown symbols dropped, out-of-range values reset to defaults, corrupted JSON or unavailable storage handled).
+- `src/components/use-settings.ts`: React hook using `useSyncExternalStore` (defaults on the server and first paint; syncs across tabs).
+- New page `/pengaturan` with a form to save or reset settings.
+- Home page watchlist now shows only the saved assets (all until settings are saved) and links to `/pengaturan`.
+- `/simulasi` opened without amount/tolerance in the URL applies the saved defaults.
+- 5 new tests (85 total), all offline. `npm test`, `npm run lint` and `npm run build` pass. Checked in a real browser (Playwright, `next start`): save, filtered watchlist, simulator defaults and reset all work with no page errors.
+
+**Left in step 7**
+- Alerts: in-app price / RSI threshold alerts per asset, saved in the browser and checked when the app is open (no paid notification services, no accounts).
+- Dashboard polish: price tables follow the saved watchlist too, a top navigation bar, mobile layout check.
+
 ## 2026-12-16 11:53 WIB — Step 6 (increment 2): strategy ranking — Step 6 complete ✅
 
 **Added**

@@ -4,6 +4,7 @@ import { LineChart } from "@/components/line-chart";
 import { DEFAULT_WATCHLIST } from "@/lib/assets";
 import { formatIDR, formatPct } from "@/lib/format";
 import { getHistory, getUsdIdrHistory } from "@/lib/prices/cached";
+import { ApplySavedSettings } from "./apply-saved-settings";
 import { DEFAULT_LOSS_TOLERANCE, DEFAULT_MONTHLY_IDR, parseDcaParams, simulateDca } from "@/lib/simulation/dca";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -36,6 +37,7 @@ async function Simulation({ searchParams }: { searchParams: SearchParams }) {
   const asset = DEFAULT_WATCHLIST.find((a) => a.symbol === symbolParam) ?? DEFAULT_WATCHLIST[0];
   const { monthlyAmount, lossTolerance } = parseDcaParams({ amount: first(sp.amount), tolerance: first(sp.tolerance) });
 
+  const hasParams = first(sp.amount) !== undefined || first(sp.tolerance) !== undefined;
   const form = (
     <form method="get" className="mb-8 grid gap-4 rounded-lg border border-zinc-200 bg-white p-4 sm:grid-cols-4 dark:border-zinc-800 dark:bg-zinc-900">
       <label className="text-sm">
@@ -60,6 +62,10 @@ async function Simulation({ searchParams }: { searchParams: SearchParams }) {
       <div className="flex items-end">
         <button type="submit" className="w-full rounded bg-zinc-900 p-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900">Simulasikan</button>
       </div>
+      <ApplySavedSettings hasParams={hasParams} symbol={asset.symbol} />
+      <p className="text-xs text-zinc-500 sm:col-span-4">
+        Default bisa diubah di <Link href="/pengaturan" className="underline underline-offset-2">Pengaturan</Link> (disimpan di browser ini).
+      </p>
     </form>
   );
 

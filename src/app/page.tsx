@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CryptoPrices } from "./crypto-prices";
 import { StockPrices } from "./stock-prices";
+import { WatchlistCards } from "./watchlist-cards";
 import { AssetNews } from "./asset-news";
-import { ASSET_CLASS_LABEL, DEFAULT_WATCHLIST, assetsByClass, type AssetClass } from "@/lib/assets";
 
 const ROADMAP = [
   { step: 1, title: "Setup: Next.js, README, ROADMAP, PROGRESS, tes", done: true },
@@ -12,11 +12,10 @@ const ROADMAP = [
   { step: 4, title: "Analisis: SMA/EMA, RSI, MACD, volatilitas, drawdown + grafik — klik simbol di watchlist", done: true },
   { step: 5, title: "Simulasi: simulator DCA (Rp1.000.000/bulan), backtest, Monte Carlo", done: true },
   { step: 6, title: "Peringkat aset dan strategi berdasarkan return yang disesuaikan risiko", done: true },
-  { step: 7, title: "Polesan dashboard, pengaturan tersimpan, alert", done: false },
+  { step: 7, title: "Polesan dashboard, pengaturan tersimpan (sudah), alert", done: false },
 ];
 
 export default function Home() {
-  const groups = assetsByClass(DEFAULT_WATCHLIST);
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-12">
       <header className="mb-8">
@@ -36,24 +35,11 @@ export default function Home() {
       </div>
 
       <section className="mb-10">
-        <h2 className="mb-3 text-xl font-semibold">Watchlist awal</h2>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {(Object.keys(groups) as AssetClass[]).map((cls) => (
-            <div key={cls} className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-              <h3 className="mb-2 font-medium">{ASSET_CLASS_LABEL[cls]}</h3>
-              <ul className="space-y-1 text-sm">
-                {groups[cls].map((a) => (
-                  <li key={a.symbol}>
-                    <Link href={`/analisis/${encodeURIComponent(a.symbol)}`} className="font-mono underline-offset-2 hover:underline">
-                      {a.symbol}
-                    </Link>{" "}
-                    <span className="text-zinc-500">{a.name}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="mb-3 flex items-baseline justify-between">
+          <h2 className="text-xl font-semibold">Watchlist</h2>
+          <Link href="/pengaturan" className="text-sm text-zinc-500 underline-offset-2 hover:underline">Atur watchlist &amp; default DCA</Link>
         </div>
+        <WatchlistCards />
       </section>
 
       <section className="mb-10 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
